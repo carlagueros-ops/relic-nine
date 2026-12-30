@@ -1,0 +1,7 @@
+{
+  "appId": "com.carl.relicnine",
+  "appName": "Relic Nine",
+  "webDir": "www",
+  "backgroundColor": "#082023",
+  "plugins": { "SystemBars": { "hidden": true, "style": "DARK" } }
+}

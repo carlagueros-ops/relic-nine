@@ -1,0 +1,8 @@
+@font-face{font-family:"Chakra Petch";font-weight:500;font-display:block;src:url(fonts/chakra-petch-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:block;src:url(fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:block;src:url(fonts/chakra-petch-latin-700-normal.woff2) format("woff2")}
+.ver{margin-top:14px;font-size:14px;color:#a9c4bd}
+.ver button{padding:8px 6px;color:#ffd84a;text-decoration:underline;text-underline-offset:3px}
+#upd{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100% - 24px));display:flex;align-items:center;gap:14px;padding:12px 16px;background:#134146;color:#f4ecd8;border:1px solid #2b6a6d;border-radius:10px;box-shadow:0 8px 28px #0008}
+#upd span{flex:1}
+#upd button{padding:10px 16px;background:#ffd84a;color:#10292b;border-radius:8px;font-weight:700;white-space:nowrap}

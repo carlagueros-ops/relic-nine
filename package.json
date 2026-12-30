@@ -1,0 +1,13 @@
+{
+  "name": "relic-nine",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "check": "node scripts/check.mjs", "sync": "cap sync android" },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0"
+  },
+  "devDependencies": { "@capacitor/cli": "^9.2.1" }
+}
