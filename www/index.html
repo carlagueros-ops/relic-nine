@@ -392,7 +392,7 @@ function furnish(r,sec){
  const last=sec%3===2,boss=r.kind==='boss',main=sec%3;if(r.bio===undefined)r.bio=floorBio(sec);
  [r.W,r.H]=boss?(last?[1240,1240]:[1080,1080]):r.kind==='shop'?(['e','w'].some(k=>r.doors[k]!==undefined)&&!['n','s'].some(k=>r.doors[k]!==undefined)?[520,536]:[508,542]):['start','bench'].includes(r.kind)?pick([[860,860],[940,800],[800,940]]):pick(SIZES);const cx=r.W/2,cy=(TOP+r.H-PAD)/2,it=(t,x,y,o)=>r.items.push({t,x,y,...o});r.wx=weather(r,sec);
  
- if(last&&r.kind==='start'){it('med',cx+110,cy);r.stall={x:cx,y:cy-130,d:[0,1]}}
+ if(last&&r.kind==='start'){r.stall={x:cx,y:cy-130,d:[0,1]}}
  terrain(r,sec);
  if(!['fight','elite','boss','cache'].includes(r.kind))r.clear=1}
 
@@ -427,13 +427,13 @@ const drop=(t,x,y,o)=>{G.items.push({t,...spot(x,y),...o})};
 // two areas on each floor hold an upgrade: elite nests first, then ordinary fights
 function upPlan(){if(!R||R.practice||R.fl.some(r=>r.up!==undefined))return;const L=shuffle(R.fl.filter(r=>['fight','elite','cache'].includes(r.kind)&&(!r.clear||r===G.rm))).sort((a,b)=>(b.kind==='elite'?1:0)-(a.kind==='elite'?1:0));for(const r of R.fl)r.up=0;for(const r of L.slice(0,2))r.up=1}
 function cleared(){upPlan();const b=G.kind==='boss',e=G.kind==='elite',cx=G.W/2,cy=G.H/2;G.lock=false;G.rm.clear=1;G.p.rl=0;R.mg={};R.ar=Math.max(R.ar||0,U('armor'));G.burnT=0;G.eb.forEach(o=>puff(o.x,o.y,'#f4ecd8',1));G.eb.length=0;sfx('clear');const ca=G.kind==='cache',pay=e?24:b?35:ca?25:11;R.cr+=pay;
- if(b){if(isLast())G.done=2.2;else{drop('lift',cx,cy);dropUp(cx-90,cy+60);dropUp(cx-90,cy-70);maybeDroid(.4,cx+110,cy-60);drop('med',cx+90,cy+60);drop('med',cx+60,cy+100);maybeGun(.5,cx,cy-90)}}
- else{if(ca){drop('med',cx-40,cy);drop('med',cx+40,cy)}else if(Math.random()<(e?.85:.55))drop(Math.random()<.4?'plate':'med',cx,cy);if(G.rm.up)dropUp(cx,cy-70);maybeGun(e?.4:.05,cx-70,cy-40);maybeDroid(e?.45:ca?.3:.1,cx+70,cy-50)}
+ if(b){if(isLast())G.done=2.2;else{drop('lift',cx,cy);dropUp(cx-90,cy+60);dropUp(cx-90,cy-70);maybeDroid(.4,cx+110,cy-60);drop('med',cx+90,cy+60);drop('plate',cx+60,cy+100);maybeGun(.5,cx,cy-90)}}
+ else{if(ca){drop('med',cx-40,cy);drop('plate',cx+40,cy)}else{if(Math.random()<(e?.3:.16))drop('med',cx-34,cy);if(Math.random()<(e?.6:.32))drop('plate',cx+34,cy)}if(G.rm.up)dropUp(cx,cy-70);maybeGun(e?.4:.05,cx-70,cy-40);maybeDroid(e?.45:ca?.3:.1,cx+70,cy-50)}
  G.rm.rem=G.rem;hud();save();if(!b)toast('Area clear',G.rm.up?`+${pay} scrap, and an upgrade`:`+${pay} scrap. The doors open`);else if(!isLast())toast('The way down is open','Take the lift when you are ready')}
 const walk_=o=>['med','plate','lift'].includes(o.t)||(['gun','droid','card'].includes(o.t)&&!o.rack);
 function touchItem(o){const done=()=>{G.items.splice(G.items.indexOf(o),1);save()};
  if(o.t==='med'){if(R.hp>=R.max)return toast('Full health','It stays here until you need it');R.hp=Math.min(R.max,R.hp+2);sfx('heal');G.heal=.6;hud();return done()}
- if(o.t==='plate'){if((R.ar||0)>=3)return toast('Armor full','It stays here until you need it');R.ar=(R.ar||0)+1;sfx('armor');mug.grin=1.2;toast('Armor','It takes the next hit for you');hud();return done()}
+ if(o.t==='plate'){if((R.ar||0)>=3)return toast('Armor full','It stays here until you need it');R.ar=(R.ar||0)+1;sfx('armor');mug.grin=1.2;toast(R.ar>1?`Armor, ${R.ar} hits`:'Armor',R.ar>1?`It takes the next ${R.ar} hits for you`:'It takes the next hit for you');hud();return done()}
  if(o.t==='gun'&&!o.rack)return gunCard(o,done);
  if(o.t==='droid'){if(droidFull(o.id))return toast(UP[o.id].n,'You are already carrying three');gotDroid(o.id);mug.grin=2;done();hud();sfx('droid');return toast(UP[o.id].n,isTouch()?'Tap its button to send it out':`Press ${pad.on?['left','up','right'][DROIDS.indexOf(o.id)]+' on the D-pad':DROIDS.indexOf(o.id)+1} to send it out`)}
  if(o.t==='card'){const d=UP[o.id],n=U(o.id);if(n>=d.max){R.cr+=15;done();hud();sfx('pick');return toast(d.n,'Already at its best, so you get 15 scrap')}take({id:o.id});done();return toast(n?`${d.n}, level ${n+1}`:d.n,d.t(n+1),4200)}if(o.t==='ware'){if(!o.sold)buy(o);return}if(o.rack){R.gun=R.guns.indexOf(o.id);G.p.sw=.25;sfx('gun');hud();slots();return toast(GUNS[o.id].n,GUNS[o.id].t)}if(o.t==='droid')return droidCard(o,done);if(o.t==='gun')return gunCard(o,done);
@@ -897,7 +897,7 @@ const HELLO=['Fresh stock. Mostly legal.','Look with all your eyes.','You breath
 // places around the stall: u runs along the counter, v out toward the customer
 const spotAt=(q,u,v)=>[q.x+q.d[0]*v-q.d[1]*u,q.y+q.d[1]*v+q.d[0]*u],POSTS=[[-172,40],[172,40],[-128,168],[128,168]];
 const say=(L,t=3.2)=>{G.say={s:typeof L==='string'?L:pick(L),t}};
-function stock(r){const W=[...offer('card',3).map(o=>({o,p:45})),{o:{med:1},p:12}],g=Math.random()<.5&&rollGun(),d=Math.random()<.4&&rollDroid();if(g)W.splice(3,0,{o:{gun:g},p:GUNS[g].p});if(d)W.splice(1,0,{o:{id:d},p:d==='turret'?48:26});r.items=r.items.filter(i=>i.t!=='ware');W.forEach((w,i)=>{const u=(i-(W.length-1)/2),[x,y]=spotAt(r.stall,u*54,96+u*u*5);r.items.push({t:'ware',x,y,...w})});r.stocked=1}
+function stock(r){const W=[...offer('card',3).map(o=>({o,p:45})),{o:{med:1},p:20}],g=Math.random()<.5&&rollGun(),d=Math.random()<.4&&rollDroid();if(g)W.splice(3,0,{o:{gun:g},p:GUNS[g].p});if(d)W.splice(1,0,{o:{id:d},p:d==='turret'?48:26});r.items=r.items.filter(i=>i.t!=='ware');W.forEach((w,i)=>{const u=(i-(W.length-1)/2),[x,y]=spotAt(r.stall,u*54,96+u*u*5);r.items.push({t:'ware',x,y,...w})});r.stocked=1}
 const SVC={boost:{n:'Boost',g:'M12 21V5M5 12l7-8 7 8M6 21h12',h:'Boost what?',s:'One upgrade gains a level.',p:36,ok:c=>!c.u&&c.id!=='patch',none:'Everything you have is already boosted.'}};
 function services(r){if(!r.stall||!r.stocked||r.items.some(i=>i.o&&i.o.svc))return;[['boost',104]].forEach(([svc,u])=>{const[x,y]=spotAt(r.stall,u,186);r.items.push({t:'ware',x,y,o:{svc},p:SVC[svc].p})})}
 function serve(it){const d=SVC[it.o.svc],p=cost(it),more=it.o.svc==='boost'?Object.keys(R.ups).filter(id=>U(id)<upMax(id)).map(id=>({id,u:0})):[];if(R.cr<p){say(POOR);openModal(`<h2>${d.n}</h2><p>${d.s}</p><p class="sub">It costs ${p} scrap and you have ${R.cr}.</p><div class="row2"><button class="btn go">Back</button></div>`,[resume]);return}
