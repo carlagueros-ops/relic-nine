@@ -668,9 +668,9 @@ const XB={
    this.go(e)},sync(e){for(const o of subs(e)){o.m=e.m;o.mt=e.mt;o.age=e.age;if(e.m==='stun')o.pm='stun'}}},
  // ---- lays eggs that feed her, and covers the floor
  4:{go(e){const n=G.en.filter(o=>o.egg&&!o.dead).length,L=['lay','spit','rush','gap'].filter(m=>m!==e.last&&(m!=='lay'||n<3&&G.en.length<8));const m=e.first?pick(L):'lay';e.first=1;e.last=m;setB(e,m,{lay:1.5,spit:3.8,rush:.7,gap:3.2}[m],{a:toP(e),cn:1+e.ph})},
-  ai(e,dt,{p,a,d,ph,v,walk}){const E=G.en.filter(o=>o.egg&&!o.dead);for(const o of E)o.feed=e.hp<e.max;if(E.length){e.hp=Math.max(e.hp,Math.min(e.max*[1,.67,.34][ph],e.hp+e.max*.0024*Math.min(3,E.length)*dt))}
-   if(e.m==='lay'){e.pt=1;const n=3+ph;if(e.t<=0&&e.q<n){e.t=1.2/n;e.q++;const z=rnd(TAU),s=spot(e.x+Math.cos(z)*rnd(80,190),e.y+Math.sin(z)*rnd(80,190),18),o=addFoe('egg',s.x,s.y);o.egg=1;o.s=0;o.ht=7.5-ph*.6+e.q*.4;boom(s.x,s.y,40,HM_());sfx('spit')}if(e.mt<=0)this.go(e);return}
-   if(e.m==='spit'){walk(d<230?120:d>380?100:85,d<230?a+Math.PI+e.dir*.6:a+e.dir*1.4);e.pt=1;if(e.t<=0){e.t=1.05/v;e.q++;for(let i=0;i<2+ph;i++){const z=rnd(TAU),r=i?rnd(55,125):8;mark(p.x+p.vx*.5+Math.cos(z)*r,p.y+p.vy*.5+Math.sin(z)*r,36,.95,'goo')}if(e.q%2)blast(e,lead(e,165),5+ph,.75,130,170,{r:6});cry(e)}if(e.mt<=0)this.go(e);return}
+  ai(e,dt,{p,a,d,ph,v,walk}){const E=G.en.filter(o=>o.egg&&!o.dead);for(const o of E)o.feed=e.hp<e.max;if(E.length){e.hp=Math.max(e.hp,Math.min(e.max*[1,.67,.34][ph],e.hp+e.max*.0013*Math.min(3,E.length)*dt))}
+   if(e.m==='lay'){e.pt=1;const n=2+ph;if(e.t<=0&&e.q<n){e.t=1.2/n;e.q++;const z=rnd(TAU),s=spot(e.x+Math.cos(z)*rnd(80,190),e.y+Math.sin(z)*rnd(80,190),18),o=addFoe('egg',s.x,s.y);o.egg=1;o.s=0;o.ht=7.5-ph*.6+e.q*.4;boom(s.x,s.y,40,HM_());sfx('spit')}if(e.mt<=0)this.go(e);return}
+   if(e.m==='spit'){walk(d<230?88:d>380?90:62,d<230?a+Math.PI+e.dir*.6:a+e.dir*1.4);e.pt=1;if(e.t<=0){e.t=1.05/v;e.q++;for(let i=0;i<2+ph;i++){const z=rnd(TAU),r=i?rnd(55,125):8;mark(p.x+p.vx*.5+Math.cos(z)*r,p.y+p.vy*.5+Math.sin(z)*r,36,.95,'goo')}if(e.q%2)blast(e,lead(e,165),5+ph,.75,130,170,{r:6});cry(e)}if(e.mt<=0)this.go(e);return}
    if(e.m==='rush'){e.st=1;if(e.mt>.2)e.a=a;if(e.mt<=0){setB(e,'scuttle',.95,{a:e.a});sfx('growl')}return}
    if(e.m==='scuttle'){e.x+=Math.cos(e.a)*430*dt;e.y+=Math.sin(e.a)*430*dt;const x=e.x,y=e.y;solid(e,e.r*.75);if(e.t<=0){e.t=.16;goo(e.x,e.y,3,20)}if(e.mt<=0||hyp(x-e.x,y-e.y)>3){ring(e,14+ph*3,125,rnd(1));shake=8;sfx('slam');--e.cn>0?setB(e,'rush',.5,{a:toP(e)}):setB(e,'stun',1.7)}return}
    if(e.m==='gap'){e.pt=1;PAT.gaps(e,dt,v*.9);if(e.mt<=0)this.go(e);return}this.go(e)}},
@@ -704,7 +704,7 @@ function bossX(e,dt){const p=G.p,a=toP(e),d=hyp(p.x-e.x,p.y-e.y),f=e.hp/e.max,ph
  const walk=(s,z=a)=>{e.x+=Math.cos(z)*s*dt;e.y+=Math.sin(z)*s*dt;solid(e,e.r*.8)};
  if(ph>e.ph&&!e.hid){e.ph=ph;if(e.i===5)X.drop(e);setB(e,'roar',1.5,{veil:0});G.nv=null;wipe(e.x,e.y,900);G.mk=[];shake=12;sfx('boss');G.slow=.5;boom(e.x,e.y,260,HM_(),.8);drop('med',G.W/2+rnd(-160,160),G.H/2+rnd(150,220));toast('It is angry now',XSAY[e.i])}
  if(e.m==='roar'){e.pt=1;e.rise=1;if(e.mt<=0)X.go(e)}else if(e.m==='stun'){if(e.i===7)e.z=Math.max(0,(e.z||0)-dt*40);if(e.mt<=0)X.go(e)}else X.ai(e,dt,{p,a,d,ph,v,walk});if(X.sync)X.sync(e)}
-const eggAI=(e,dt)=>{e.ht-=dt;e.st=e.ht<1.6?1:0;if(e.ht<=0){e.dead=true;poof(e.x,e.y,14);sfx('spit');if(G.en.filter(o=>!o.egg).length<7){const o=addFoe(pick(['fiend','drone','ram']),e.x,e.y,.6);o.t=1.2}}};
+const eggAI=(e,dt)=>{e.ht-=dt;e.st=e.ht<1.6?1:0;if(e.ht<=0){e.dead=true;poof(e.x,e.y,14);sfx('spit');if(G.en.filter(o=>!o.egg).length<4){const o=addFoe(pick(['fiend','drone','ram']),e.x,e.y,.6);o.t=1.2}}};
 const VOL=[['rings','spiral'],['flower','seekers','stops','gaps','spiral2','rings'],['spiral2','gaps','stops','flower']],MOVES=[['walk','shotgun','charge'],['volley','leap','volley','perch'],['walk','breath','charge','leap','quake','volley','skulls','perch','quake']];
 let SRC=null;
 const lead=(e,s)=>{const p=G.p;if(depth()<4)return toP(e);const q=Math.min(.9,hyp(p.x-e.x,p.y-e.y)/s)*.55;return Math.atan2(p.y+p.vy*q-e.y,p.x+p.vx*q-e.x)};
