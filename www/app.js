@@ -8,6 +8,7 @@
   // Phone's Back button: pause while playing, back out of menus, leave from the title screen
   if (App) App.addListener("backButton", () => {
     const g = window.__game; if (!g) return;
+    if (g.pad && g.pad.on && performance.now() - g.pad.at < 400) return; // a controller button, not the phone's Back
     if (g.mode === "play") return g.pause();
     if (g.mode === "title") return App.exitApp();
     if (g.mode === "map" || g.mode === "pause") return g.resume();
