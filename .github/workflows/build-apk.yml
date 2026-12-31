@@ -63,6 +63,9 @@ jobs:
           cp native/MainActivity.java android/app/src/main/java/com/carl/relicnine/MainActivity.java
           sed -i 's|<item name="android:background">@drawable/splash</item>|<item name="android:background">@drawable/splash</item>\n        <item name="windowSplashScreenBackground">#082023</item>|' android/app/src/main/res/values/styles.xml
           grep -n "windowSplashScreenBackground" android/app/src/main/res/values/styles.xml
+          # Recording your own gun sounds needs the microphone; Android asks the first time you press Record
+          sed -i 's|</manifest>|    <uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-feature android:name="android.hardware.microphone" android:required="false" />\n</manifest>|' android/app/src/main/AndroidManifest.xml
+          grep -n "RECORD_AUDIO" android/app/src/main/AndroidManifest.xml
           npx cap sync android
 
       - name: Build the APK
