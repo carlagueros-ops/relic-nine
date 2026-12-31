@@ -641,11 +641,11 @@ const poof=(x,y,z=40)=>{puff(x,y,HM_(),14,150,z);puff(x,y,HU()[2],8,110,z)};
 function goo(x,y,n=6,r=34){const s=SRC;SRC=null;for(let i=0;i<n;i++){const a=i/n*TAU,b=shoot(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,a,.05,{r:11,pud:1,max:4.5,k:EPUD[G.rm.bio],fix:1});if(b)b.z=2}SRC=s}
 // circles on the ground that go off, falling rocks, beams
 // the ground picks a pattern of its own on every world, always near where you are heading
-function quake(dt){if(!G.lock||G.boss||G.demo||!G.en.length||G.over||(R&&R.practice))return;const p=G.p;G.fe=(G.fe??2.4)-dt;if(G.fe>0)return;const D=Math.min(12,depth()),b=G.rm.bio,x=p.x+p.vx*.55,y=p.y+p.vy*.55,a=rnd(TAU),c=Math.cos(a),s=Math.sin(a),M=(u,v,r,l)=>{const X=x+c*u-s*v,Y=y+s*u+c*v;if(X>PAD+10&&X<G.W-PAD-10&&Y>TOP+10&&Y<G.H-PAD-10&&!inWall(X,Y,0,0))mark(X,Y,r,l)};G.fe=(easy()?3.6:2.7)-D*.07;
- if(b===0){M(0,0,46,.95);for(let i=0;i<6;i++){const q=i/6*TAU+rnd(-.3,.3),d=rnd(95,170);M(Math.cos(q)*d,Math.sin(q)*d,rnd(30,48),rnd(.9,1.5))}}
- else if(b===1)for(let i=0;i<8;i++)M(-250+i*66,Math.sin(i*.9)*26,38,.8+i*.13);
- else if(b===2){for(let i=0;i<7;i++){const q=i/7*TAU;M(Math.cos(q)*98,Math.sin(q)*98,31,.95)}M(0,0,40,1.6)}
- else for(const k of[0,1])for(let i=-4;i<=4;i++)if(i||!k)M(k?0:i*62,k?i*62:0,33,.9+Math.abs(i)*.09);
+function quake(dt){if(!G.lock||G.boss||G.demo||!G.en.length||G.over||(R&&R.practice))return;const p=G.p;G.fe=(G.fe??5)-dt;if(G.fe>0)return;const D=Math.min(12,depth()),b=G.rm.bio,x=p.x+p.vx*.55,y=p.y+p.vy*.55,a=rnd(TAU),c=Math.cos(a),s=Math.sin(a),M=(u,v,r,l)=>{const X=x+c*u-s*v,Y=y+s*u+c*v;if(X>PAD+10&&X<G.W-PAD-10&&Y>TOP+10&&Y<G.H-PAD-10&&!inWall(X,Y,0,0))mark(X,Y,r,l)};G.fe=(easy()?9.5:7.5)-D*.12+rnd(-1,1);
+ if(b===0){M(0,0,46,1.05);for(let i=0;i<2;i++){const q=i/2*TAU+rnd(-.8,.8),d=rnd(95,170);M(Math.cos(q)*d,Math.sin(q)*d,rnd(30,48),rnd(.9,1.5))}}
+ else if(b===1)for(let i=0;i<4;i++)M(-110+i*70,Math.sin(i*.9)*20,38,.95+i*.15);
+ else if(b===2)for(let i=0;i<3;i++){const q=i/3*TAU;M(Math.cos(q)*52,Math.sin(q)*52,32,1.05)}
+ else for(let i=-1;i<=2;i++)M(i*64,0,35,1+Math.abs(i)*.12);
  sfx('thrum')}
 function bossFx(dt){const p=G.p;if(G.boss&&isLast()&&!G.over){G.gift=(G.gift??rnd(14,22))-dt;if(G.gift<=0){G.gift=rnd(16,26);if(Math.random()<.75&&G.items.filter(o=>o.t==='med'||o.t==='plate').length<2){let q=null;for(let i=0;i<40&&!q;i++){const s=spot(rnd(PAD+80,G.W-PAD-80),rnd(TOP+80,G.H-PAD-80));if(hyp(s.x-p.x,s.y-p.y)>320&&hyp(s.x-G.boss.x,s.y-G.boss.y)>120&&!G.items.some(o=>hyp(o.x-s.x,o.y-s.y)<250))q=s}if(!q)q=spot(G.W/2,G.H/2);const k=Math.random()<.45?'med':'plate';G.items.push({t:k,...q,far:1});boom(q.x,q.y,46,k==='med'?'#8fe3cf':'#8fb8e8',.5);sfx('swap')}}}if(G.bh>0)G.bh-=dt;for(const m of G.mk||[]){m.l-=dt;if(m.l>0)continue;m.dead=1;boom(m.x,m.y,m.r*1.15,HM_(),.35);puff(m.x,m.y,HM_(),10,170,6);puff(m.x,m.y,theme().top,8,150,4);sfx(m.k==='rock'?'slam':'boomg');shake=Math.max(shake,m.k==='rock'?9:4);if(hyp(p.x-m.x,p.y-m.y)<m.r+4&&!(p.z>14))ouch(m.x,m.y);if(m.k==='goo')goo(m.x,m.y);if(m.k==='rock'&&hyp(p.x-m.x,p.y-m.y)>28){G.walls.push(rock(m.x,m.y,27,86,{fell:1}));solid(p,10,0)}}
  if(G.mk)G.mk=G.mk.filter(m=>!m.dead);for(const b of G.bm||[]){if(!b.hot||p.gone)continue;const dx=b.X-b.x,dy=b.Y-b.y,l=dx*dx+dy*dy||1,q=clamp(((p.x-b.x)*dx+(p.y-b.y)*dy)/l,0,1);if(hyp(p.x-b.x-dx*q,p.y-b.y-dy*q)<11&&!(p.z>7))ouch(b.x,b.y)}}
@@ -903,7 +903,7 @@ function terrain(r,sec){
  r.haz=[];r.vents=[];const b=BIO[r.bio],kinds={moss:['acid','acid','bog','pit'],dust:['sand','pit','pit'],ice:['ice','pit','pit'],burn:['lava','lava','lava','pit']}[b];
  const nh=r.kind==='start'||r.kind==='shop'||r.kind==='bench'?(b==='burn'?1:0):r.kind==='boss'?(last?6:5):b==='burn'?rnd(9,13)|0:rnd(8,12)|0;
  for(let i=0;i<nh;i++){const k=pick(kinds),R0=k==='ice'?rnd(110,190):k==='sand'?rnd(80,140):k==='pit'?rnd(48,88):rnd(46,104);for(let j=0;j<40;j++){const x=rnd(PAD+60,W-PAD-60),y=rnd(TOP+60,H-PAD-60);if(farDoor(x,y,R0*1.35+90)&&hyp(x-ox,y-oy)>R0*1.35+(fight?40:r.stall?290:120)&&L.every(w=>gapTo(w,x,y)>R0*.6)&&r.haz.every(h=>hyp(h.x-x,h.y-y)>h.r*1.3+R0*1.3+30)){r.haz.push({k,x,y,r:R0,s:rnd(9)});break}}}
- if(fight||r.kind==='boss')for(let i=0;i<(r.kind==='boss'?5:9+sec*2);i++){const p=put(20,24,140);if(p&&!hazAt(p[0],p[1],20,r.haz))r.vents.push({x:p[0],y:p[1],p:rnd(5)})}
+ if(fight||r.kind==='boss')for(let i=0;i<(r.kind==='boss'?3:5+sec);i++){const p=put(20,24,140);if(p&&!hazAt(p[0],p[1],20,r.haz))r.vents.push({x:p[0],y:p[1],p:rnd(5)})}
  r.walls=[...L,...C,...F,...E];
  if(!reachable(r))r.walls=r.walls.filter(w=>w.led||w.fill);if(!reachable(r))r.haz=[];if(!reachable(r))r.walls=[...F,...E];if(!reachable(r))r.walls=F;if(r.stall)for(const o of[-72,-24,24,72])r.walls.push(rock(...spotAt(r.stall,o,-6),30,44,{ghost:1,fill:1}));
  // things that grow. tall ones keep to the edges so they never hide a fight
