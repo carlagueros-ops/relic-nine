@@ -411,7 +411,7 @@ function makeRoom(rm,side,demo){if(!rm.pr&&!(R&&R.practice&&!demo))scenery(rm);
  if(rm.kind==='start'&&!rm.seen&&!demo)Object.assign(G.p,spot(W/2,H/2+170,16));paintFloor();setWeather();blow(0);if(GLR&&GLR.ok)ready();if(demo)return;if(rm.stall){if(!rm.stocked)stock(rm);services(rm);G.items=rm.items;say(HELLO,4.5)}
  if(!rm.clear){G.lock=true;G.lockT=rm.kind==='boss'?1:1.6;G.calm_=1;const d=depth();
   if(rm.kind==='boss')G.waves.push(['boss']);
-  else{const n=rm.kind==='elite'?3:d<1?2:pick([2,2,3]);const A=[];for(let i=0;i<n;i++)A.push(...wave(d,(3+d*.55+i*.7)*(rm.kind==='elite'?1.3:1)));let q=0;const O=['manta','wasp','drone','weaver'].filter(k=>FOES[k].d<=d),B_=A.slice(0,16).map(k=>k==='ram'&&++q>2?pick(O):k);while(B_.filter(k=>O.includes(k)).length<Math.ceil(B_.length*.6))B_[B_.findIndex(k=>!O.includes(k))]=pick(O);for(let i=0;i<2+(d>4);i++)B_.push(pick(O));G.waves.push(shuffle(B_))}}
+  else{const n=rm.kind==='elite'?3:d<1?2:pick([2,2,3]);const A=[];for(let i=0;i<n;i++)A.push(...wave(d,(3+d*.55+i*.7)*(rm.kind==='elite'?1.3:1)));let q=0;const O=['manta','wasp','drone','weaver'].filter(k=>FOES[k].d<=d),B_=A.slice(0,16).map(k=>k==='ram'&&++q>2?pick(O):k);{const W=Object.keys(FOES).filter(k=>FOES[k].d<=d&&!O.includes(k)&&k!=='ram'&&k!=='nest'),fl=()=>B_.filter(k=>O.includes(k)).length;for(let i=0;i<2+(d>4);i++)B_.push(pick(W));const T=Math.round(B_.length*.4);while(fl()>T)B_[B_.findIndex(k=>O.includes(k))]=pick(W);while(fl()<T)B_[B_.findIndex(k=>!O.includes(k)&&k!=='ram')]=pick(O)}G.waves.push(shuffle(B_))}}
 }
 function refill(){for(let i=0;i<G.hand.length;i++)if(!G.hand[i]){if(!G.draw.length){G.draw=shuffle(G.disc);G.disc=[]}G.hand[i]=G.draw.pop()||null}}
 function enter(id,side){
@@ -499,7 +499,7 @@ let toastT;function toast(a,b='',ms=1500){if(TR&&TR.boss){TR.say=[a,b,ms];return
 
 /* ---------- who lives here ---------- */
 const FOES={ // cost, min depth, hp, radius, speed
- skull:{c:99,d:99,hp:13,r:11,s:150},fiend:{c:1.1,d:0,hp:34,r:14,s:58},brute:{c:3.4,d:6,hp:140,r:20,s:42},drone:{c:1.2,d:0,hp:26,r:12,s:62},ram:{c:1.4,d:1,hp:38,r:14,s:50},ringer:{c:2,d:1,hp:58,r:16,s:22},sniper:{c:2,d:3,hp:40,r:13,s:40},split:{c:2.2,d:5,hp:70,r:17,s:36},weaver:{c:3,d:3,hp:95,r:18,s:18},manta:{c:2,d:0,hp:48,r:18,s:70},wasp:{c:1.4,d:0,hp:24,r:11,s:60},egg:{c:99,d:99,hp:34,r:15,s:0},nest:{c:4,d:8,hp:130,r:20,s:14}};
+ skull:{c:99,d:99,hp:13,r:11,s:150},fiend:{c:1.1,d:0,hp:34,r:14,s:58},brute:{c:3.4,d:3,hp:140,r:20,s:42},drone:{c:1.2,d:0,hp:26,r:12,s:62},ram:{c:1.4,d:0,hp:38,r:14,s:50},ringer:{c:2,d:0,hp:58,r:16,s:22},sniper:{c:2,d:1,hp:40,r:13,s:40},split:{c:2.2,d:2,hp:70,r:17,s:36},weaver:{c:3,d:3,hp:95,r:18,s:18},manta:{c:2,d:0,hp:48,r:18,s:70},wasp:{c:1.4,d:0,hp:24,r:11,s:60},egg:{c:99,d:99,hp:34,r:15,s:0},nest:{c:4,d:8,hp:130,r:20,s:14}};
 function wave(d,b){const o=[],k=Object.keys(FOES).filter(i=>FOES[i].d<=d);while(b>=1&&o.length<11){const f=pick(k);if(FOES[f].c<=b+.4){o.push(f);b-=FOES[f].c}else if(b<1.4){o.push('fiend');break}}return o}
 function freeSpot(r){for(let i=0;i<120;i++){const a=rnd(TAU),d=G.calm_?rnd(Math.max(210,370-i*2),620+i*3):rnd(210,480+i*3),x=G.p.x+Math.cos(a)*d,y=G.p.y+Math.sin(a)*d;if(x<PAD+r+12||x>G.W-PAD-r-12||y<TOP+r+12||y>G.H-PAD-r-12||inWall(x,y,r+5,0)||hurts(x,y,r))continue;return{x,y}}return spot(G.W/2,G.H/2,r)}
 function addFoe(k,x,y,mul=1){const f=FOES[k],e={k,x,y,r:f.r*(mul<1?.72:1),s:f.s,hp:f.hp*mul*(1+depth()*.09),t:rnd(.6,1.6),a:rnd(TAU),age:0,hit:0,vx:0,vy:0,st:0,dir:pick([-1,1]),mini:mul<1};e.max=e.hp;G.en.push(e);return e}
@@ -641,7 +641,7 @@ const poof=(x,y,z=40)=>{puff(x,y,HM_(),14,150,z);puff(x,y,HU()[2],8,110,z)};
 function goo(x,y,n=6,r=34){const s=SRC;SRC=null;for(let i=0;i<n;i++){const a=i/n*TAU,b=shoot(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62,a,.05,{r:11,pud:1,max:4.5,k:EPUD[G.rm.bio],fix:1});if(b)b.z=2}SRC=s}
 // circles on the ground that go off, falling rocks, beams
 // the ground picks a pattern of its own on every world, always near where you are heading
-function quake(dt){if(!G.lock||G.boss||G.demo||!G.en.length||G.over||(R&&R.practice))return;const p=G.p;G.fe=(G.fe??5)-dt;if(G.fe>0)return;const D=Math.min(12,depth()),b=G.rm.bio,x=p.x+p.vx*.55,y=p.y+p.vy*.55,a=rnd(TAU),c=Math.cos(a),s=Math.sin(a),M=(u,v,r,l)=>{const X=x+c*u-s*v,Y=y+s*u+c*v;if(X>PAD+10&&X<G.W-PAD-10&&Y>TOP+10&&Y<G.H-PAD-10&&!inWall(X,Y,0,0))mark(X,Y,r,l)};G.fe=(easy()?9.5:7.5)-D*.12+rnd(-1,1);
+function quake(dt){if(!G.lock||G.boss||G.demo||!G.en.length||G.over||(R&&R.practice))return;const p=G.p;G.fe=(G.fe??5)-dt;if(G.fe>0)return;const D=Math.min(12,depth()),b=G.rm.bio,x=p.x+p.vx*.55,y=p.y+p.vy*.55,a=rnd(TAU),c=Math.cos(a),s=Math.sin(a),M=(u,v,r,l)=>{const X=x+c*u-s*v,Y=y+s*u+c*v;if(X>PAD+10&&X<G.W-PAD-10&&Y>TOP+10&&Y<G.H-PAD-10&&!inWall(X,Y,0,0))mark(X,Y,r,l)};G.fe=(easy()?14:11.5)-D*.15+rnd(-1.5,1.5);
  if(b===0){M(0,0,46,1.05);for(let i=0;i<2;i++){const q=i/2*TAU+rnd(-.8,.8),d=rnd(95,170);M(Math.cos(q)*d,Math.sin(q)*d,rnd(30,48),rnd(.9,1.5))}}
  else if(b===1)for(let i=0;i<4;i++)M(-110+i*70,Math.sin(i*.9)*20,38,.95+i*.15);
  else if(b===2)for(let i=0;i<3;i++){const q=i/3*TAU;M(Math.cos(q)*52,Math.sin(q)*52,32,1.05)}
@@ -778,8 +778,8 @@ function foe(e,dt){const H=HT();
  case'split':go(a+Math.sin(e.age*2)*.8);if(e.t<=0){e.t=e.mini?1.9:1.35;const n=e.mini?2:4+(H>1?1:0);for(let i=0;i<n;i++)for(const s of[-1,1])shoot(e.x,e.y,a+(i-(n-1)/2)*.42,112,{wave:s*3.4,r:6});cry(e)}break; // weaving pairs
  case'weaver':go(a+e.dir*(d<190?2.4:d>330?.2:1.5),2);if(e.t<=0){e.t=.15;e.a+=.29*e.dir;{const N=H>1?5:4;for(let i=0;i<N;i++)shoot(e.x,e.y,e.a+i/N*TAU,92)}e.q=(e.q||0)+1;if(e.q>26){e.q=0;e.t=1.2;e.dir*=-1}}break; // spiral
  case'manta':{ // long passes overhead, shedding a curtain to either side; now and then it stops and pours
-  if(G.calmT>G.t){e.pa=e.pa??a+e.dir*1.3;e.pt2=1;e.q=.3}if(e.pa===undefined||e.pt2<=0){const s=pick([-1,1]);e.pa=a+s*rnd(.12,.5);e.pt2=(d+rnd(120,260))/165;e.bu=(e.bu||0)+1;e.q=.1;if(e.bu%3===0){const n=16+H*2;for(let j=0;j<2;j++)for(let i=0;i<n;i++)shoot(e.x,e.y,e.pa+(i+j*.5)/n*TAU,88+j*34,{r:5});cry(e)}}
-  e.pt2-=dt;const w=wrap(e.pa-(e.fa??e.pa));e.fa=(e.fa??e.pa)+clamp(w,-2.6*dt,2.6*dt);ax=Math.cos(e.fa)*165;ay=Math.sin(e.fa)*165;e.q-=dt;if(e.q<=0&&d<620){e.q=.17-H*.012;for(const s of[-1,1])shoot(e.x+Math.cos(e.fa+s*1.57)*16,e.y+Math.sin(e.fa+s*1.57)*16,e.fa+s*(1.57-.25*Math.sin(e.age*3)),82,{r:5})}}break;
+  if(G.calmT>G.t){e.pa=e.pa??a+e.dir*1.3;e.pt2=1;e.q=.3}if(e.pa===undefined||e.pt2<=0){const s=pick([-1,1]);e.pa=a+s*rnd(.12,.5);e.pt2=(d+rnd(120,260))/165;e.bu=(e.bu||0)+1;e.q=.1;if(e.bu%3===0){const n=14+H*2;for(let j=0;j<2;j++)for(let i=0;i<n;i++)shoot(e.x,e.y,e.pa+(i+j*.5)/n*TAU,88+j*34,{r:5});cry(e)}}
+  e.pt2-=dt;const w=wrap(e.pa-(e.fa??e.pa));e.fa=(e.fa??e.pa)+clamp(w,-2.6*dt,2.6*dt);ax=Math.cos(e.fa)*165;ay=Math.sin(e.fa)*165;e.q-=dt;if(e.q<=0&&d<620){e.q=.2-H*.012;for(const s of[-1,1])shoot(e.x+Math.cos(e.fa+s*1.57)*16,e.y+Math.sin(e.fa+s*1.57)*16,e.fa+s*(1.57-.25*Math.sin(e.age*3)),82,{r:5})}}break;
  case'wasp':{ // hangs, darts somewhere else round you, and stings on arrival
   if(e.st===0){go(a+e.dir*1.57,.5);if(e.t<=0&&!e.bl){e.st=1;e.t=.34;const z=a+Math.PI+e.dir*rnd(.7,1.5),q=rnd(170,290);e.tx=p.x+Math.cos(z)*q;e.ty=p.y+Math.sin(z)*q}else if(e.t<-1.4){e.t=.4;e.dir*=-1}}else{const z=Math.atan2(e.ty-e.y,e.tx-e.x),q=hyp(e.tx-e.x,e.ty-e.y);ax=Math.cos(z)*Math.min(420,q*6);ay=Math.sin(z)*Math.min(420,q*6);if(e.t<=0){e.bu=(e.bu||0)+1;const n=H>1?5:3;for(let j=0;j<3+(H>0);j++)for(let i=0;i<n;i++)shoot(e.x,e.y,a+(i-(n-1)/2)*.13,215-j*28,{k:1,r:5});cry(e);e.st=0;e.t=rnd(.7,1.3);if(Math.random()<.5)e.dir*=-1}}}break;
  case'nest':go(e.age*.4);if(e.t<=0){e.t=2.6;if(G.en.length<20&&(e.hatch=(e.hatch||0)+1)<6){const m=addFoe('drone',e.x,e.y+e.r,.6);m.t=1.5}shoot(e.x,e.y,a,105,{r:11,burst:1.5});ring(e,16,78,rnd(1));ring(e,10,120,rnd(1));cry(e)}break; // orb that splits
@@ -901,9 +901,9 @@ function terrain(r,sec){
  const nb=r.kind==='boss'?4:rnd(2,5)|0;for(let i=0;i<nb;i++){const R0=rnd(28,60),p=put(R0,52);if(!p)continue;const w=rock(p[0],p[1],R0,rnd(46,104));C.push(w);all.push(w);if(Math.random()<.65){const a=rnd(TAU),q=R0*rnd(.42,.7),u=rock(p[0]+Math.cos(a)*R0*.95,p[1]+Math.sin(a)*R0*.95,q,rnd(30,58));if(farDoor(u.cx,u.cy,q+80))C.push(u)}}
  // pools and vents
  r.haz=[];r.vents=[];const b=BIO[r.bio],kinds={moss:['acid','acid','bog','pit'],dust:['sand','pit','pit'],ice:['ice','pit','pit'],burn:['lava','lava','lava','pit']}[b];
- const nh=r.kind==='start'||r.kind==='shop'||r.kind==='bench'?(b==='burn'?1:0):r.kind==='boss'?(last?6:5):b==='burn'?rnd(9,13)|0:rnd(8,12)|0;
+ const nh=r.kind==='start'||r.kind==='shop'||r.kind==='bench'?(b==='burn'?1:0):r.kind==='boss'?3:b==='burn'?rnd(4,7)|0:rnd(3,6)|0;
  for(let i=0;i<nh;i++){const k=pick(kinds),R0=k==='ice'?rnd(110,190):k==='sand'?rnd(80,140):k==='pit'?rnd(48,88):rnd(46,104);for(let j=0;j<40;j++){const x=rnd(PAD+60,W-PAD-60),y=rnd(TOP+60,H-PAD-60);if(farDoor(x,y,R0*1.35+90)&&hyp(x-ox,y-oy)>R0*1.35+(fight?40:r.stall?290:120)&&L.every(w=>gapTo(w,x,y)>R0*.6)&&r.haz.every(h=>hyp(h.x-x,h.y-y)>h.r*1.3+R0*1.3+30)){r.haz.push({k,x,y,r:R0,s:rnd(9)});break}}}
- if(fight||r.kind==='boss')for(let i=0;i<(r.kind==='boss'?3:5+sec);i++){const p=put(20,24,140);if(p&&!hazAt(p[0],p[1],20,r.haz))r.vents.push({x:p[0],y:p[1],p:rnd(5)})}
+ if(fight||r.kind==='boss')for(let i=0;i<(r.kind==='boss'?2:3);i++){const p=put(20,24,140);if(p&&!hazAt(p[0],p[1],20,r.haz))r.vents.push({x:p[0],y:p[1],p:rnd(5)})}
  r.walls=[...L,...C,...F,...E];
  if(!reachable(r))r.walls=r.walls.filter(w=>w.led||w.fill);if(!reachable(r))r.haz=[];if(!reachable(r))r.walls=[...F,...E];if(!reachable(r))r.walls=F;if(r.stall)for(const o of[-72,-24,24,72])r.walls.push(rock(...spotAt(r.stall,o,-6),30,44,{ghost:1,fill:1}));
  // things that grow. tall ones keep to the edges so they never hide a fight
