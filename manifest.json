@@ -1,0 +1,19 @@
+{
+  "version": 69,
+  "needs": [
+    "Filesystem",
+    "WebView",
+    "App"
+  ],
+  "files": {
+    "app.css": "f0a626518827502aa75b68a762c721b45c5c2f3d6420f19d4854b81a778c7216",
+    "app.js": "2c8f5cf6ca921b733813accbc03b25733f55a4aee6bd5f65b7a7173e69f2b016",
+    "fonts/LICENSE.txt": "13831d02389d917d22fcfa6c79f98f8acbf61d230add0e73a4d4dc5f3bfb9e56",
+    "fonts/chakra-petch-latin-500-normal.woff2": "fdba2c004eae9619ed7e342af40cf6b0116420fc3d777ea4f3b7afedcff74692",
+    "fonts/chakra-petch-latin-600-normal.woff2": "c9372b6a68159a3b221b821b2ff51dd11b9c1b68edb782e10f8d7a227cb6c101",
+    "fonts/chakra-petch-latin-700-normal.woff2": "a9fe33644d7d361cab32f1bf6361857cf2d2c6295187c0e200916c8a94f36a27",
+    "index.html": "f8b3dad501e3f8e9279993b2f108b61e17c393d5dbb0fc57b9d4ab9eb0d5c6da",
+    "updater.js": "ca897f091798c5fd9b1549690255a529cd87be1018b24d397a72072a55eb7f35",
+    "version.js": "97bafc61b4dae0455fce43dab0f7f219a722b28fbc0b3e13bfc9fa20a08b513b"
+  }
+}
