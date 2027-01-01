@@ -842,7 +842,7 @@ const HT=()=>{const D=depth();return easy()?0:D>=13?3:D>=8?2:D>=3?1:0};
 // between its own moves a boss never stops shooting
 function bossRain(e,dt){if(G.demo||e.hid||e.dead||!G.boss||['stun','roar'].includes(e.m)||G.boss!==e&&!e.dc)return;e.xt=(e.xt??2)-dt;if(e.xt>0)return;const ph=e.ph||0,a=toP(e),c=e.xc=(e.xc||0)+1;e.xt=((easy()?1.7:1.15)-ph*.17)*(e.dc?1.9:1);const q={fix:0,r:6};switch((c+e.i)%4){case 0:for(let i=-4-ph;i<=4+ph;i++)shoot(e.x,e.y,a+i*.17,150-Math.abs(i)*4,q);break;case 1:{const n=22+ph*4;for(let i=0;i<n;i++)if(i%6)shoot(e.x,e.y,c*.37+i/n*TAU,105,q)}break;case 2:for(let j=0;j<4;j++)for(const s of[-1,1])shoot(e.x,e.y,a+s*(.1+j*.13),200-j*18,q);break;default:for(let i=0;i<4;i++)for(let j=0;j<4;j++)shoot(e.x,e.y,c*.5+i/4*TAU+j*.13,88+j*24,q)}}
 function foe(e,dt){const H=HT();
- const p=G.p;e.age+=dt;e.hit-=dt;e.t-=dt;SRC=e;const a=toP(e),d=hyp(p.x-e.x,p.y-e.y);
+ const p=G.p;e.age+=dt;e.hit-=dt;e.t-=e.k==='boss'||e.egg?dt:dt*.92;SRC=e;const a=toP(e),d=hyp(p.x-e.x,p.y-e.y);
  if(e.egg){eggAI(e,dt);SRC=null;return}if(e.k==='boss'){if(!e.sub)bossAI(e,dt);bossRain(e,dt);SRC=null;if(!G.demo&&!e.hid&&!e.dc&&d<e.r+10&&(e.z||0)<24&&e.m!=='stun')ouch(e.x,e.y);return}
  let ax=0,ay=0;if(e.k==='drone')e.z=54+Math.sin(e.age*1.6+e.a)*18;else if(e.k==='weaver')e.z=62+Math.sin(e.age*.9)*12;else if(e.k==='manta')e.z=50+Math.sin(e.age*1.1+e.dir)*9;else if(e.k==='wasp')e.z=28+Math.sin(e.age*2.3+e.dir)*11;
  if((e.k==='drone'||e.k==='sniper'||e.k==='fiend')&&d<420){const q=wrap(a+Math.PI-p.face);if(Math.abs(q)>.65)e.dir=q>0?1:-1}
